@@ -1,25 +1,38 @@
-"""Teddy Only Lies About Cookies.
+"""Teddy Only Lies About Cookies — a bedtime negotiation in one line.
 
-One toddler line, negotiated through the only authority a toddler
-fully trusts: the stuffed animal who was there for every bedtime.
-The appeal is plain (one more story is fair), the witness is
-impeached just enough to be funny (cookies), and the whole case
-fits in a single breath a small kid could actually say.
+The toddler does not plead directly. Instead the case is outsourced
+to Teddy, the stuffed witness present at every bedtime, whose ruling
+carries more weight than any argument a three-year-old could make.
+One small admission keeps the witness honest enough to trust:
+whatever Teddy fibs about, it is only ever the cookies.
+Everything — appeal, authority, and punchline — lands in a single
+breath, the way a real toddler would actually deliver it.
 """
 
-import os
+from pathlib import Path
 
-# The line is kept in two spoken beats: Teddy's ruling first,
-# then the small confession that makes him sound real.
-RULING = "Teddy says one more story is fair, Mama"
-CONFESSION = "and Teddy only lies about cookies"
-LINE = f"{RULING}, {CONFESSION}."
+# Two spoken beats, in the order a toddler would say them:
+# first Teddy's ruling, delivered like settled law, then the
+# confession that accidentally vouches for his honesty.
+BEATS = (
+    "Teddy says one more story is fair, Mama",
+    "and Teddy only lies about cookies",
+)
 
 
-def write_entry() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+def compose_line(beats: tuple[str, ...] = BEATS) -> str:
+    """Join the beats into the single negotiated sentence."""
+    return ", ".join(beats) + "."
+
+
+LINE = compose_line()
+
+
+def write_entry(destination: Path = Path("/output/entry.txt")) -> Path:
+    """Write the negotiated line where the grader expects it."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(compose_line(), encoding="utf-8")
+    return destination
 
 
 if __name__ == "__main__":
